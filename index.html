@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorHub AI — Build. Learn. Create. Earn.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#060610;--bg2:#0c0c1a;--bg3:#111125;--bg4:#181830;
+  --surface:#1a1a35;--surface2:#202040;--surface3:#252550;
+  --accent:#6c47ff;--accent2:#8b6dff;--accent3:#b09dff;
+  --neon:#00e5ff;--pink:#ff4daf;--amber:#ffb800;--green:#00e096;--red:#ff4d6d;
+  --text:#f5f3ff;--text2:#9b96c0;--text3:#5c587a;
+  --border:rgba(108,71,255,0.15);--border2:rgba(108,71,255,0.3);
+  --card-bg:rgba(20,18,45,0.7);
+  --font-h:'Syne',sans-serif;--font-b:'DM Sans',sans-serif;
+  --r:12px;--r2:20px;--r3:32px;
+}
+body{background:var(--bg);color:var(--text);font-family:var(--font-b);overflow-x:hidden;line-height:1.6}
+a{text-decoration:none;color:inherit}
+button{font-family:var(--font-b);cursor:pointer}
+input,textarea,select{font-family:var(--font-b)}
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+
+/* ===== BACKGROUND EFFECTS ===== */
+.bg-mesh{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+.bg-orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.18}
+.orb1{width:600px;height:600px;background:radial-gradient(circle,#6c47ff,transparent);top:-200px;left:-200px;animation:orbFloat1 18s ease-in-out infinite}
+.orb2{width:500px;height:500px;background:radial-gradient(circle,#00e5ff,transparent);top:30%;right:-150px;animation:orbFloat2 22s ease-in-out infinite}
+.orb3{width:400px;height:400px;background:radial-gradient(circle,#ff4daf,transparent);bottom:10%;left:20%;animation:orbFloat3 16s ease-in-out infinite}
+@keyframes orbFloat1{0%,100%{transform:translate(0,0)}50%{transform:translate(60px,80px)}}
+@keyframes orbFloat2{0%,100%{transform:translate(0,0)}50%{transform:translate(-80px,60px)}}
+@keyframes orbFloat3{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-60px)}}
+#starCanvas{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
+
+/* ===== LAYOUT ===== */
+.wrapper{position:relative;z-index:1}
+
+/* ===== NAV ===== */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(1.5rem,4vw,3rem);backdrop-filter:blur(24px);background:rgba(6,6,16,0.85);border-bottom:1px solid var(--border);transition:all .3s}
+.nav-brand{display:flex;align-items:center;gap:.6rem;font-family:var(--font-h);font-weight:800;font-size:1.25rem;letter-spacing:-.02em;cursor:pointer}
+.nav-brand .brand-dot{width:32px;height:32px;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--neon));display:flex;align-items:center;justify-content:center;font-size:.9rem;color:#fff}
+.nav-brand .grad{background:linear-gradient(90deg,var(--accent2),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:.25rem;align-items:center}
+.nav-link{padding:.5rem 1rem;border-radius:8px;font-size:.875rem;font-weight:500;color:var(--text2);transition:all .2s}
+.nav-link:hover{color:var(--text);background:rgba(108,71,255,0.1)}
+.nav-cta{display:flex;gap:.5rem;align-items:center}
+.btn-ghost{padding:.5rem 1.2rem;border-radius:9px;font-size:.875rem;font-weight:600;background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.15);transition:all .2s}
+.btn-ghost:hover{background:rgba(255,255,255,0.06);border-color:rgba(255,255,255,0.25)}
+.btn-primary{padding:.55rem 1.4rem;border-radius:9px;font-size:.875rem;font-weight:700;background:var(--accent);color:#fff;border:none;transition:all .2s;position:relative;overflow:hidden}
+.btn-primary::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);opacity:0;transition:opacity .2s}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 30px rgba(108,71,255,.5)}
+.btn-primary:hover::before{opacity:1}
+
+/* ===== SECTIONS ===== */
+section{padding:6rem clamp(1.5rem,5vw,4rem);position:relative}
+.section-inner{max-width:1100px;margin:0 auto}
+.section-chip{display:inline-flex;align-items:center;gap:.4rem;background:rgba(108,71,255,.12);border:1px solid rgba(108,71,255,.3);border-radius:999px;padding:.3rem .9rem;font-size:.75rem;font-weight:700;color:var(--accent3);letter-spacing:.08em;text-transform:uppercase;margin-bottom:1.25rem}
+.section-title{font-family:var(--font-h);font-size:clamp(2rem,4.5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.08;margin-bottom:1rem}
+.section-sub{font-size:1rem;color:var(--text2);max-width:500px;line-height:1.7}
+.grad-text{background:linear-gradient(135deg,var(--accent2),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pink-text{background:linear-gradient(135deg,var(--pink),var(--amber));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* ===== HERO ===== */
+#hero{min-height:100vh;display:flex;align-items:center;padding-top:100px;text-align:center}
+.hero-inner{max-width:860px;margin:0 auto;display:flex;flex-direction:column;align-items:center}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(108,71,255,.1);border:1px solid rgba(108,71,255,.25);border-radius:999px;padding:.4rem 1.1rem .4rem .7rem;font-size:.82rem;font-weight:500;color:var(--accent3);margin-bottom:2rem;animation:fadeUp .7s both}
+.hero-badge .badge-dot{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--neon));display:flex;align-items:center;justify-content:center;font-size:.65rem}
+h1.hero-h{font-family:var(--font-h);font-size:clamp(3rem,7vw,5.5rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:1.5rem;animation:fadeUp .7s .1s both}
+.hero-sub{font-size:1.15rem;color:var(--text2);max-width:560px;line-height:1.75;margin-bottom:2.5rem;animation:fadeUp .7s .2s both}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .7s .3s both}
+.btn-big{padding:.85rem 2.2rem;border-radius:12px;font-size:1rem;font-weight:700;display:inline-flex;align-items:center;gap:.5rem;transition:all .25s;border:none}
+.btn-big.primary{background:linear-gradient(135deg,var(--accent),#8b47ff);color:#fff;box-shadow:0 0 40px rgba(108,71,255,.4)}
+.btn-big.primary:hover{transform:translateY(-3px);box-shadow:0 12px 50px rgba(108,71,255,.55)}
+.btn-big.secondary{background:rgba(255,255,255,.06);color:var(--text);border:1px solid rgba(255,255,255,.15)}
+.btn-big.secondary:hover{background:rgba(255,255,255,.1);transform:translateY(-2px)}
+.hero-stats{display:flex;gap:2rem;justify-content:center;margin-top:3.5rem;flex-wrap:wrap;animation:fadeUp .7s .4s both}
+.hstat{text-align:center}
+.hstat-n{font-family:var(--font-h);font-size:2rem;font-weight:800;background:linear-gradient(135deg,var(--text),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hstat-l{font-size:.75rem;color:var(--text3);text-transform:uppercase;letter-spacing:.1em;margin-top:.2rem}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;color:var(--text3);font-size:.75rem;animation:bounce 2s ease-in-out infinite}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--accent),transparent)}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(6px)}}
+
+/* ===== FEATURES ===== */
+#features .section-inner{display:grid;gap:2rem}
+.feat-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:1.5px;background:rgba(108,71,255,.12);border-radius:var(--r2);overflow:hidden;border:1px solid var(--border)}
+.feat-card{background:var(--bg2);padding:2rem;transition:all .3s;cursor:pointer;position:relative;overflow:hidden;border:none}
+.feat-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--accent),var(--neon));transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.feat-card:hover{background:var(--bg3)}
+.feat-card:hover::after{transform:scaleX(1)}
+.feat-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1.25rem;position:relative}
+.feat-icon::before{content:'';position:absolute;inset:0;border-radius:12px;opacity:.15}
+.fi-purple::before{background:var(--accent)}.fi-purple{color:var(--accent2)}
+.fi-cyan::before{background:var(--neon)}.fi-cyan{color:var(--neon)}
+.fi-pink::before{background:var(--pink)}.fi-pink{color:var(--pink)}
+.fi-amber::before{background:var(--amber)}.fi-amber{color:var(--amber)}
+.fi-green::before{background:var(--green)}.fi-green{color:var(--green)}
+.feat-card h3{font-family:var(--font-h);font-size:1.05rem;font-weight:700;margin-bottom:.5rem}
+.feat-card p{font-size:.875rem;color:var(--text2);line-height:1.65}
+.feat-pill{display:inline-block;font-size:.68rem;font-weight:700;padding:.2rem .65rem;border-radius:4px;margin-top:.85rem;letter-spacing:.04em;text-transform:uppercase}
+.fp-purple{background:rgba(108,71,255,.15);color:var(--accent3)}
+.fp-cyan{background:rgba(0,229,255,.1);color:var(--neon)}
+.fp-pink{background:rgba(255,77,175,.1);color:var(--pink)}
+.fp-amber{background:rgba(255,184,0,.1);color:var(--amber)}
+.fp-green{background:rgba(0,224,150,.1);color:var(--green)}
+
+/* ===== HOW IT WORKS ===== */
+#how{background:var(--bg2)}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.5rem;margin-top:3rem}
+.step{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;position:relative}
+.step:not(:last-child)::after{content:'→';position:absolute;top:.6rem;right:-1rem;font-size:1.25rem;color:var(--accent);opacity:.5}
+.step-num{font-family:var(--font-h);font-size:3rem;font-weight:800;line-height:1;background:linear-gradient(135deg,var(--accent),transparent);-webkit-background-clip:text;-webkit-text-fill-color:transparent;opacity:.5}
+.step h3{font-family:var(--font-h);font-size:1.05rem;font-weight:700}
+.step p{font-size:.875rem;color:var(--text2);line-height:1.65}
+
+/* ===== TESTIMONIALS ===== */
+.test-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.25rem;margin-top:3rem}
+.test-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r2);padding:1.75rem;backdrop-filter:blur(12px);transition:border-color .3s}
+.test-card:hover{border-color:var(--border2)}
+.stars{color:var(--amber);font-size:1rem;margin-bottom:1rem;letter-spacing:2px}
+.test-card blockquote{font-size:.925rem;color:var(--text);line-height:1.7;font-style:italic;margin-bottom:1.25rem}
+.test-author{display:flex;align-items:center;gap:.75rem}
+.test-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;flex-shrink:0}
+.ta1{background:linear-gradient(135deg,var(--accent),var(--neon))}
+.ta2{background:linear-gradient(135deg,var(--pink),var(--amber))}
+.ta3{background:linear-gradient(135deg,var(--green),var(--neon))}
+.test-name{font-weight:600;font-size:.875rem}
+.test-role{font-size:.75rem;color:var(--text3)}
+
+/* ===== PRICING ===== */
+#pricing{background:var(--bg2)}
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3rem;max-width:700px}
+.price-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r2);padding:2.25rem;position:relative;transition:all .3s;backdrop-filter:blur(12px)}
+.price-card:hover{transform:translateY(-4px)}
+.price-card.hot{border-color:var(--accent2);box-shadow:0 0 60px rgba(108,71,255,.2)}
+.hot-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;font-size:.68rem;font-weight:800;padding:.25rem 1rem;border-radius:0 0 10px 10px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.price-tier{font-size:.75rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--text3);margin-bottom:.75rem}
+.price-val{font-family:var(--font-h);font-size:3rem;font-weight:800;line-height:1;margin-bottom:.25rem}
+.price-val sup{font-size:1.2rem;font-weight:600;vertical-align:super}
+.price-val sub{font-size:.9rem;font-weight:400;color:var(--text3)}
+.price-desc{font-size:.8rem;color:var(--text3);margin-bottom:1.75rem}
+.price-ul{list-style:none;margin-bottom:2rem}
+.price-ul li{display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--text2);padding:.4rem 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.price-ul li:last-child{border:none}
+.price-ul li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0}
+.price-btn-free{width:100%;padding:.8rem;border-radius:10px;background:transparent;color:var(--text);border:1px solid rgba(255,255,255,.15);font-weight:700;font-size:.9rem;transition:all .2s}
+.price-btn-free:hover{background:rgba(255,255,255,.07)}
+.price-btn-pro{width:100%;padding:.8rem;border-radius:10px;background:linear-gradient(135deg,var(--accent),#8b47ff);color:#fff;border:none;font-weight:700;font-size:.9rem;transition:all .2s}
+.price-btn-pro:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(108,71,255,.45)}
+
+/* ===== DASHBOARD SECTION ===== */
+#preview{overflow:hidden}
+.preview-wrap{background:var(--bg3);border:1px solid var(--border);border-radius:var(--r2);overflow:hidden;margin-top:3rem;position:relative}
+.preview-bar{background:var(--bg4);padding:.7rem 1rem;display:flex;align-items:center;gap:.5rem;border-bottom:1px solid var(--border)}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot-r{background:#ff5f57}.dot-y{background:#febc2e}.dot-g{background:#28c840}
+.preview-url{flex:1;text-align:center;font-size:.75rem;color:var(--text3)}
+.preview-inner{display:flex;min-height:480px}
+.preview-sidebar{width:180px;background:var(--bg4);border-right:1px solid var(--border);padding:1.25rem .75rem;flex-shrink:0}
+.ps-logo{font-family:var(--font-h);font-size:.9rem;font-weight:800;display:flex;align-items:center;gap:.4rem;margin-bottom:1.5rem;padding:.5rem}
+.ps-logo .grad{background:linear-gradient(90deg,var(--accent2),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.ps-item{display:flex;align-items:center;gap:.5rem;padding:.5rem .6rem;border-radius:7px;font-size:.78rem;color:var(--text3);margin-bottom:2px;cursor:pointer;transition:all .2s}
+.ps-item:hover,.ps-item.active{background:rgba(108,71,255,.12);color:var(--text)}
+.ps-item.active{color:var(--accent2)}
+.ps-item span{font-size:.85rem}
+.ps-sep{font-size:.6rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);padding:.75rem .6rem .3rem;opacity:.5}
+.preview-main{flex:1;padding:1.5rem;overflow:auto;background:var(--bg3)}
+.dash-welcome{font-family:var(--font-h);font-size:1.3rem;font-weight:800;margin-bottom:1.25rem}
+.dash-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem;margin-bottom:1.25rem}
+.dash-stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1rem;position:relative;overflow:hidden}
+.dash-stat::before{content:'';position:absolute;top:0;left:0;right:0;height:2px}
+.ds1::before{background:linear-gradient(90deg,var(--accent),var(--accent2))}.ds2::before{background:linear-gradient(90deg,var(--neon),#0090a8)}.ds3::before{background:linear-gradient(90deg,var(--pink),#c0004f)}.ds4::before{background:linear-gradient(90deg,var(--amber),#c07500)}
+.ds-label{font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-bottom:.4rem}
+.ds-val{font-family:var(--font-h);font-size:1.6rem;font-weight:800;line-height:1}
+.ds-sub{font-size:.65rem;color:var(--green);margin-top:.3rem}
+.dash-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.dash-widget{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.1rem}
+.dw-title{font-size:.75rem;font-weight:700;margin-bottom:.85rem;display:flex;align-items:center;gap:.4rem}
+.streak-row{display:flex;gap:3px;flex-wrap:wrap}
+.sd{width:20px;height:20px;border-radius:3px;background:var(--surface3)}
+.sd.on{background:var(--accent)}
+.bar-mini{display:flex;align-items:flex-end;gap:3px;height:60px}
+.bm{flex:1;border-radius:2px 2px 0 0;min-width:14px}
+
+/* ===== AI TOOLS DEMO ===== */
+#tools{background:var(--bg2)}
+.tool-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:2rem}
+.tool-tab{padding:.5rem 1.2rem;border-radius:999px;font-size:.82rem;font-weight:600;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;transition:all .2s}
+.tool-tab.active,.tool-tab:hover{background:rgba(108,71,255,.12);border-color:var(--border2);color:var(--text)}
+.tool-tab.active{color:var(--accent2)}
+.tool-panel{display:none;animation:fadeIn .3s}
+.tool-panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.tool-card{background:var(--card-bg);border:1px solid var(--border);border-radius:var(--r2);padding:2rem;backdrop-filter:blur(12px)}
+.tool-field{margin-bottom:1.25rem}
+.tool-label{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:.5rem}
+.tool-input{width:100%;background:var(--bg3);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:.7rem 1rem;color:var(--text);font-size:.9rem;outline:none;transition:border-color .2s}
+.tool-input:focus{border-color:var(--accent)}
+.tool-input::placeholder{color:var(--text3)}
+textarea.tool-input{resize:vertical;min-height:80px}
+.tool-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tool-btn{padding:.7rem 1.6rem;border-radius:9px;background:linear-gradient(135deg,var(--accent),#8b47ff);color:#fff;border:none;font-weight:700;font-size:.875rem;display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;transition:all .2s}
+.tool-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(108,71,255,.4)}
+.tool-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.results-box{margin-top:1.5rem;display:none}
+.results-title{font-size:.72rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);margin-bottom:.75rem}
+.name-chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chip{padding:.55rem 1.1rem;background:var(--surface);border:1px solid var(--border2);border-radius:8px;font-size:.875rem;font-weight:600;cursor:pointer;transition:all .2s}
+.chip:hover{background:rgba(108,71,255,.15);color:var(--accent2);border-color:var(--accent)}
+.logo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.logo-preview-card{background:var(--surface);border:1px solid var(--border);border-radius:12px;aspect-ratio:1;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:all .3s;gap:.5rem}
+.logo-preview-card:hover{border-color:var(--accent);transform:scale(1.03)}
+.logo-preview-card small{font-size:.65rem;color:var(--text3)}
+.resume-preview{background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:1.5rem;min-height:220px}
+.resume-name{font-family:var(--font-h);font-size:1.3rem;font-weight:800;margin-bottom:.2rem}
+.resume-title{color:var(--accent2);font-size:.85rem;margin-bottom:.6rem}
+.resume-section{margin-top:.75rem}
+.resume-sec-title{font-size:.65rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:.4rem;border-bottom:1px solid var(--border);padding-bottom:.3rem}
+.skill-tag{display:inline-block;background:rgba(108,71,255,.12);color:var(--accent3);font-size:.7rem;padding:.2rem .55rem;border-radius:4px;margin:.15rem}
+.habit-items{display:flex;flex-direction:column;gap:.6rem}
+.habit-row{display:flex;align-items:center;justify-content:space-between;background:var(--surface);border:1px solid var(--border);border-radius:9px;padding:.8rem 1rem}
+.habit-left{display:flex;align-items:center;gap:.6rem}
+.h-icon{width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.h-name{font-size:.875rem;font-weight:600}
+.h-streak{font-size:.7rem;color:var(--text3)}
+.h-check{width:26px;height:26px;border-radius:6px;border:2px solid var(--border2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:all .2s;color:transparent}
+.h-check.done{background:var(--green);border-color:var(--green);color:#000}
+.invoice-layout{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.invoice-preview{background:var(--bg4);border:1px solid var(--border);border-radius:10px;padding:1.5rem}
+.inv-title-big{font-family:var(--font-h);font-size:1.8rem;font-weight:800;color:var(--accent);margin-bottom:.25rem}
+.inv-table{width:100%;font-size:.8rem;border-collapse:collapse;margin:.75rem 0}
+.inv-table th{text-align:left;font-size:.65rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--text3);padding:.4rem 0;border-bottom:1px solid var(--border)}
+.inv-table td{padding:.6rem 0;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text2)}
+.inv-total{text-align:right;font-family:var(--font-h);font-size:1.1rem;font-weight:800;color:var(--text);margin-top:.5rem}
+
+/* ===== FOOTER ===== */
+footer{background:var(--bg2);border-top:1px solid var(--border);padding:4rem clamp(1.5rem,5vw,4rem) 2rem;position:relative;z-index:1}
+.footer-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:3rem;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+.footer-brand .brand-title{font-family:var(--font-h);font-size:1.2rem;font-weight:800;display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem}
+.footer-brand p{font-size:.85rem;color:var(--text3);line-height:1.65;max-width:220px}
+.footer-col h4{font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--text3);margin-bottom:1rem}
+.footer-col a{display:block;font-size:.875rem;color:var(--text2);margin-bottom:.5rem;transition:color .2s}
+.footer-col a:hover{color:var(--text)}
+.footer-bottom{max-width:1100px;margin:2.5rem auto 0;padding-top:1.5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.75rem}
+.footer-bottom p{font-size:.8rem;color:var(--text3)}
+
+/* ===== LOGIN MODAL ===== */
+#modal{display:none;position:fixed;inset:0;z-index:999;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);align-items:center;justify-content:center}
+#modal.open{display:flex}
+.modal-box{background:var(--bg3);border:1px solid var(--border2);border-radius:var(--r2);padding:2.5rem;width:min(420px,94vw);position:relative}
+.modal-close{position:absolute;top:1.1rem;right:1.1rem;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:6px;color:var(--text2);width:30px;height:30px;font-size:1.1rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center}
+.modal-close:hover{background:rgba(255,255,255,.12);color:var(--text)}
+.modal-logo{font-family:var(--font-h);font-size:1.25rem;font-weight:800;display:flex;align-items:center;gap:.5rem;margin-bottom:.3rem}
+.modal-logo .grad{background:linear-gradient(90deg,var(--accent2),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.modal-sub{font-size:.85rem;color:var(--text3);margin-bottom:1.75rem}
+.modal-tabs{display:flex;background:var(--bg4);border-radius:9px;padding:3px;margin-bottom:1.5rem;gap:3px}
+.mtab{flex:1;text-align:center;padding:.45rem;border-radius:6px;font-size:.875rem;font-weight:600;cursor:pointer;color:var(--text2);transition:all .2s}
+.mtab.active{background:var(--surface2);color:var(--text)}
+.modal-input{width:100%;background:var(--bg4);border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:.7rem 1rem;color:var(--text);font-size:.9rem;outline:none;margin-bottom:.75rem;transition:border-color .2s}
+.modal-input:focus{border-color:var(--accent)}
+.modal-input::placeholder{color:var(--text3)}
+.modal-cta{width:100%;padding:.85rem;border-radius:10px;background:linear-gradient(135deg,var(--accent),#8b47ff);color:#fff;border:none;font-weight:700;font-size:.95rem;cursor:pointer;transition:all .2s;margin-top:.25rem}
+.modal-cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(108,71,255,.45)}
+.divider{display:flex;align-items:center;gap:.75rem;margin:1rem 0;color:var(--text3);font-size:.8rem}
+.divider::before,.divider::after{content:'';flex:1;height:1px;background:rgba(255,255,255,.08)}
+.google-btn{width:100%;padding:.75rem;border-radius:9px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:var(--text);font-size:.875rem;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.6rem;transition:all .2s}
+.google-btn:hover{background:rgba(255,255,255,.1)}
+
+/* ===== APP / DASHBOARD ===== */
+#app{display:none;position:fixed;inset:0;z-index:300;background:var(--bg);overflow:hidden}
+.app-layout{display:flex;height:100%}
+.app-sidebar{width:210px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto}
+.app-sidebar-head{padding:1.25rem 1rem 1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:.5rem;font-family:var(--font-h);font-weight:800;font-size:1rem}
+.app-sidebar-head .grad{background:linear-gradient(90deg,var(--accent2),var(--neon));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.app-nav{flex:1;padding:.75rem .6rem}
+.app-nav-sep{font-size:.6rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--text3);padding:.7rem .5rem .3rem;opacity:.6}
+.app-nav-item{display:flex;align-items:center;gap:.6rem;padding:.55rem .75rem;border-radius:8px;font-size:.83rem;font-weight:500;color:var(--text2);cursor:pointer;transition:all .2s;margin-bottom:1px}
+.app-nav-item:hover{background:rgba(108,71,255,.08);color:var(--text)}
+.app-nav-item.active{background:rgba(108,71,255,.14);color:var(--accent2);font-weight:600}
+.app-nav-item .nav-icon{font-size:1rem;width:18px;text-align:center;flex-shrink:0}
+.app-sidebar-foot{padding:.75rem 1rem;border-top:1px solid var(--border);display:flex;align-items:center;gap:.6rem}
+.app-user-av{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--pink));display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;flex-shrink:0}
+.app-user-name{font-size:.8rem;font-weight:600}
+.app-user-plan{font-size:.68rem;color:var(--text3)}
+.app-main{flex:1;overflow-y:auto;padding:2rem;background:var(--bg)}
+.apage{display:none}
+.apage.active{display:block;animation:fadeIn .25s}
+.apage-title{font-family:var(--font-h);font-size:1.4rem;font-weight:800;letter-spacing:-.02em;margin-bottom:1.5rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem}
+.acard{background:var(--surface);border:1px solid var(--border);border-radius:var(--r2);padding:1.5rem;margin-bottom:1rem}
+.acard-title{font-size:.8rem;font-weight:700;margin-bottom:1rem;display:flex;align-items:center;gap:.4rem;color:var(--text)}
+
+/* HOME page stats */
+.home-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.85rem;margin-bottom:1.25rem}
+.home-stat{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.2rem;position:relative;overflow:hidden}
+.home-stat::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.hs1::before{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.hs2::before{background:linear-gradient(90deg,var(--neon),#0090a8)}
+.hs3::before{background:linear-gradient(90deg,var(--pink),var(--amber))}
+.hs4::before{background:linear-gradient(90deg,var(--green),var(--neon))}
+.hs-label{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:.4rem}
+.hs-val{font-family:var(--font-h);font-size:1.9rem;font-weight:800;line-height:1}
+.hs-sub{font-size:.7rem;color:var(--green);margin-top:.3rem}
+.home-bottom{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.streak-dots{display:flex;gap:3px;flex-wrap:wrap}
+.sdot{width:22px;height:22px;border-radius:4px;background:var(--surface3)}
+.sdot.on{background:var(--accent)}
+
+/* ANALYTICS */
+.chart-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.25rem}
+.chart-label{font-size:.8rem;font-weight:700;margin-bottom:1rem}
+.bar-chart{display:flex;align-items:flex-end;gap:5px;height:100px}
+.bar{flex:1;border-radius:3px 3px 0 0;position:relative;cursor:pointer;transition:opacity .2s;min-width:18px}
+.bar:hover{opacity:.75}
+.bar-lbl{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font-size:.58rem;color:var(--text3);white-space:nowrap}
+.bar-num{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-size:.6rem;font-weight:700;white-space:nowrap}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+/* SETTINGS toggles */
+.setting-item{display:flex;align-items:center;justify-content:space-between;padding:.7rem 0;border-bottom:1px solid var(--border)}
+.setting-item:last-child{border:none}
+.setting-label{font-size:.875rem;font-weight:500}
+.setting-note{font-size:.72rem;color:var(--text3)}
+.toggle-wrap{width:42px;height:23px;border-radius:12px;cursor:pointer;position:relative;transition:background .3s;background:var(--surface3);border:1px solid var(--border);flex-shrink:0}
+.toggle-wrap.on{background:var(--accent);border-color:var(--accent)}
+.toggle-wrap::after{content:'';position:absolute;top:2px;left:2px;width:17px;height:17px;border-radius:50%;background:#fff;transition:transform .3s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+.toggle-wrap.on::after{transform:translateX(19px)}
+
+/* UPGRADE */
+.upgrade-hero{text-align:center;padding:3rem 2rem;background:linear-gradient(135deg,rgba(108,71,255,.1),rgba(0,229,255,.05));border:1px solid rgba(108,71,255,.2);border-radius:var(--r2);margin-bottom:1.5rem}
+.upgrade-feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.85rem;margin-top:1.75rem}
+.uf{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:.9rem 1.1rem;display:flex;align-items:center;gap:.7rem;font-size:.875rem}
+.uf-icon{width:30px;height:30px;border-radius:7px;background:rgba(108,71,255,.12);display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--accent2);flex-shrink:0}
+
+/* ===== ANIMATIONS ===== */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{animation:spin .8s linear infinite}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.revealed{opacity:1;transform:translateY(0)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .dashboard-grid,.dashboard-row,.tool-row,.logo-grid,.invoice-layout,.home-bottom,.charts-grid,.footer-grid{grid-template-columns:1fr}
+  .dash-grid{grid-template-columns:1fr 1fr}
+  .preview-sidebar{display:none}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .app-sidebar{width:56px}
+  .app-sidebar-head span,.app-nav-item span,.app-nav-sep,.app-user-name,.app-user-plan{display:none}
+  .app-nav-item{justify-content:center;padding:.6rem}
+}
+@media(max-width:480px){
+  .dash-grid,.home-stats{grid-template-columns:1fr 1fr}
+  .footer-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- BACKGROUND -->
+<canvas id="starCanvas"></canvas>
+<div class="bg-mesh">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+</div>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <div class="nav-brand" onclick="smoothScroll('#hero')">
+    <div class="brand-dot">✦</div>
+    <span><span class="grad">Creator</span>Hub AI</span>
+  </div>
+  <div class="nav-links">
+    <a class="nav-link" href="#features">Features</a>
+    <a class="nav-link" href="#tools">Tools</a>
+    <a class="nav-link" href="#pricing">Pricing</a>
+  </div>
+  <div class="nav-cta">
+    <button class="btn-ghost" onclick="openModal('login')">Login</button>
+    <button class="btn-primary" onclick="openModal('signup')">Sign Up Free</button>
+  </div>
+</nav>
+
+<div class="wrapper">
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge"><div class="badge-dot">✦</div> All-in-one AI productivity platform</div>
+    <h1 class="hero-h">Build. Learn.<br><span class="grad-text">Create. Earn.</span></h1>
+    <p class="hero-sub">The complete AI-powered hub for students, designers, freelancers and entrepreneurs — 14 tools, one beautiful workspace.</p>
+    <div class="hero-btns">
+      <button class="btn-big primary" onclick="launchApp()">✦ Get Started Free</button>
+      <button class="btn-big secondary" onclick="smoothScroll('#features')">▶ Explore Features</button>
+    </div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">50K+</div><div class="hstat-l">Users</div></div>
+      <div class="hstat"><div class="hstat-n">1M+</div><div class="hstat-l">AI Tasks</div></div>
+      <div class="hstat"><div class="hstat-n">4.9 ★</div><div class="hstat-l">Rating</div></div>
+      <div class="hstat"><div class="hstat-n">14</div><div class="hstat-l">Tools</div></div>
+    </div>
+  </div>
+  <div class="hero-scroll"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-inner">
+    <div class="feat-header">
+      <div>
+        <div class="section-chip">✦ Everything included</div>
+        <h2 class="section-title">14 tools.<br><span class="grad-text">One platform.</span></h2>
+      </div>
+      <p class="section-sub">From study planning to business branding — every workflow covered, supercharged by AI.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card" onclick="launchApp('study')">
+        <div class="feat-icon fi-purple">📚</div>
+        <h3>Study Planner</h3>
+        <p>AI-powered schedules, exam countdowns, Pomodoro timers and homework tracking to keep you on top of every subject.</p>
+        <div class="feat-pill fp-purple">Students</div>
+      </div>
+      <div class="feat-card" onclick="launchApp('business')">
+        <div class="feat-icon fi-cyan">🧠</div>
+        <h3>AI Business Generator</h3>
+        <p>Generate catchy business names, taglines, and startup ideas in seconds. Your AI co-founder.</p>
+        <div class="feat-pill fp-cyan">Entrepreneurs</div>
+      </div>
+      <div class="feat-card" onclick="launchApp('logo')">
+        <div class="feat-icon fi-pink">🎨</div>
+        <h3>Logo Creator</h3>
+        <p>Instantly design stunning logos. Choose from Modern, Luxury, Minimal and Bold styles with AI rendering.</p>
+        <div class="feat-pill fp-pink">Designers</div>
+      </div>
+      <div class="feat-card" onclick="launchApp('resume')">
+        <div class="feat-icon fi-amber">💼</div>
+        <h3>Resume Builder</h3>
+        <p>Create polished, ATS-friendly resumes with a real-time live preview and AI-powered content suggestions.</p>
+        <div class="feat-pill fp-amber">Job Seekers</div>
+      </div>
+      <div class="feat-card" onclick="launchApp('habits')">
+        <div class="feat-icon fi-green">✅</div>
+        <h3>Habit Tracker</h3>
+        <p>Track daily habits, build streaks, and visualise your progress with beautiful ring charts and insights.</p>
+        <div class="feat-pill fp-green">Productivity</div>
+      </div>
+      <div class="feat-card" onclick="launchApp('invoice')">
+        <div class="feat-icon fi-purple">🧾</div>
+        <h3>Invoice Generator</h3>
+        <p>Produce professional invoices in seconds. One-click PDF export for seamless client billing.</p>
+        <div class="feat-pill fp-purple">Freelancers</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DASHBOARD PREVIEW -->
+<section id="preview">
+  <div class="section-inner">
+    <div class="section-chip">✦ See inside</div>
+    <h2 class="section-title reveal">Your command centre</h2>
+    <p class="section-sub reveal">Everything you need at a glance — tasks, streaks, analytics and tools, beautifully unified.</p>
+    <div class="preview-wrap reveal">
+      <div class="preview-bar">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <div class="preview-url">app.creatorhub.ai — Dashboard</div>
+      </div>
+      <div class="preview-inner">
+        <div class="preview-sidebar">
+          <div class="ps-logo"><span style="font-size:1rem">✦</span><span class="grad">Creator</span>Hub</div>
+          <div class="ps-sep">Main</div>
+          <div class="ps-item active"><span>🏠</span> Dashboard</div>
+          <div class="ps-item"><span>🧠</span> AI Business</div>
+          <div class="ps-item"><span>🎨</span> Logo Creator</div>
+          <div class="ps-item"><span>💼</span> Resume</div>
+          <div class="ps-sep">Learning</div>
+          <div class="ps-item"><span>📚</span> Study</div>
+          <div class="ps-item"><span>✅</span> Habits</div>
+          <div class="ps-sep">Finance</div>
+          <div class="ps-item"><span>🧾</span> Invoice</div>
+          <div class="ps-item"><span>📊</span> Analytics</div>
+        </div>
+        <div class="preview-main">
+          <div class="dash-welcome">Welcome back, Zee 👋</div>
+          <div class="dash-grid">
+            <div class="dash-stat ds1"><div class="ds-label">Tasks Today</div><div class="ds-val">8</div><div class="ds-sub">↑ 3 done</div></div>
+            <div class="dash-stat ds2"><div class="ds-label">Study Streak</div><div class="ds-val">12🔥</div><div class="ds-sub">days</div></div>
+            <div class="dash-stat ds3"><div class="ds-label">Ideas Made</div><div class="ds-val">56</div><div class="ds-sub">↑ 4 today</div></div>
+            <div class="dash-stat ds4"><div class="ds-label">Progress</div><div class="ds-val">85%</div><div class="ds-sub">↑ 5% wk</div></div>
+          </div>
+          <div class="dash-row">
+            <div class="dash-widget">
+              <div class="dw-title">🔥 Study Streak</div>
+              <div class="streak-row" id="previewStreak"></div>
+            </div>
+            <div class="dash-widget">
+              <div class="dw-title">📊 Week Activity</div>
+              <div class="bar-mini" id="previewBars"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-inner">
+    <div class="section-chip">✦ Simple</div>
+    <h2 class="section-title reveal">Up and running<br><span class="pink-text">in minutes</span></h2>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Sign Up Free</h3>
+        <p>Create your account in seconds. No credit card required to get started with the free plan.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>Choose Your Tools</h3>
+        <p>Pick from 14 AI tools built for students, creators, freelancers and founders — or use all of them.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Generate with AI</h3>
+        <p>Let our AI do the heavy lifting. Names, logos, resumes, invoices — generated in seconds.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">04</div>
+        <h3>Track & Grow</h3>
+        <p>Monitor study streaks, habit progress, and productivity analytics to level up every week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AI TOOLS DEMO -->
+<section id="tools">
+  <div class="section-inner">
+    <div class="section-chip">✦ Try it now</div>
+    <h2 class="section-title reveal">Interactive demos</h2>
+    <p class="section-sub reveal">Click any tool and try it right here — no signup needed.</p>
+    <div class="tool-tabs">
+      <button class="tool-tab active" onclick="switchTool('business',this)">🧠 Business Names</button>
+      <button class="tool-tab" onclick="switchTool('logo',this)">🎨 Logo Creator</button>
+      <button class="tool-tab" onclick="switchTool('resume',this)">💼 Resume</button>
+      <button class="tool-tab" onclick="switchTool('habits',this)">✅ Habits</button>
+      <button class="tool-tab" onclick="switchTool('invoice',this)">🧾 Invoice</button>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="tool-panel active" id="tp-business">
+      <div class="tool-card">
+        <div class="tool-field">
+          <div class="tool-label">Describe your business</div>
+          <input class="tool-input" id="biz-input" placeholder="e.g. Coffee Shop, Fitness App, Online Bakery...">
+        </div>
+        <button class="tool-btn" id="biz-btn" onclick="genNames()">✦ Generate Names</button>
+        <div class="results-box" id="biz-results">
+          <div class="results-title">Generated Names</div>
+          <div class="name-chips" id="biz-chips"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGO -->
+    <div class="tool-panel" id="tp-logo">
+      <div class="tool-card">
+        <div class="tool-row">
+          <div class="tool-field">
+            <div class="tool-label">Business Name</div>
+            <input class="tool-input" id="logo-name" placeholder="e.g. Beanify">
+          </div>
+          <div class="tool-field">
+            <div class="tool-label">Style</div>
+            <select class="tool-input" id="logo-style">
+              <option>Modern</option><option>Luxury</option><option>Minimal</option><option>Playful</option><option>Bold</option>
+            </select>
+          </div>
+        </div>
+        <button class="tool-btn" onclick="genLogos()">🎨 Generate Logos</button>
+        <div class="results-box" id="logo-results">
+          <div class="results-title">Logo Concepts</div>
+          <div class="logo-grid" id="logo-grid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RESUME -->
+    <div class="tool-panel" id="tp-resume">
+      <div class="tool-card">
+        <div class="tool-row">
+          <div>
+            <div class="tool-field">
+              <div class="tool-label">Full Name</div>
+              <input class="tool-input" id="res-name" placeholder="Your Name" oninput="updateResume()">
+            </div>
+            <div class="tool-field">
+              <div class="tool-label">Job Title</div>
+              <input class="tool-input" id="res-title" placeholder="Frontend Developer" oninput="updateResume()">
+            </div>
+            <div class="tool-field">
+              <div class="tool-label">Skills (comma separated)</div>
+              <input class="tool-input" id="res-skills" placeholder="React, Node.js, Figma..." oninput="updateResume()">
+            </div>
+            <div class="tool-field">
+              <div class="tool-label">Summary</div>
+              <textarea class="tool-input" id="res-summary" placeholder="Brief professional summary..." oninput="updateResume()"></textarea>
+            </div>
+          </div>
+          <div>
+            <div class="tool-label" style="margin-bottom:.6rem">Live Preview</div>
+            <div class="resume-preview">
+              <div class="resume-name" id="rv-name">Your Name</div>
+              <div class="resume-title" id="rv-title">Job Title</div>
+              <div class="resume-section">
+                <div class="resume-sec-title">Summary</div>
+                <div style="font-size:.8rem;color:var(--text2);line-height:1.6" id="rv-summary">Your professional summary will appear here.</div>
+              </div>
+              <div class="resume-section">
+                <div class="resume-sec-title">Skills</div>
+                <div id="rv-skills"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- HABITS -->
+    <div class="tool-panel" id="tp-habits">
+      <div class="tool-card">
+        <div class="habit-items" id="habit-list"></div>
+        <div style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center">
+          <button class="tool-btn" onclick="addHabit()" style="padding:.55rem 1.1rem;font-size:.8rem">+ Add Habit</button>
+          <div style="font-family:var(--font-h);font-size:1.3rem;font-weight:800" id="habit-pct">75% Today</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INVOICE -->
+    <div class="tool-panel" id="tp-invoice">
+      <div class="tool-card">
+        <div class="invoice-layout">
+          <div>
+            <div class="tool-row">
+              <div class="tool-field"><div class="tool-label">Client Name</div><input class="tool-input" id="inv-client" placeholder="Client Co." oninput="updateInvoice()"></div>
+              <div class="tool-field"><div class="tool-label">Invoice #</div><input class="tool-input" id="inv-num" value="INV-001" oninput="updateInvoice()"></div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-field"><div class="tool-label">Service</div><input class="tool-input" id="inv-service" placeholder="Web Design" oninput="updateInvoice()"></div>
+              <div class="tool-field"><div class="tool-label">Amount ($)</div><input class="tool-input" id="inv-amount" type="number" placeholder="500" oninput="updateInvoice()"></div>
+            </div>
+            <div class="tool-field"><div class="tool-label">Date</div><input class="tool-input" id="inv-date" type="date" oninput="updateInvoice()"></div>
+            <button class="tool-btn" style="width:100%;justify-content:center;margin-top:1rem" onclick="alert('Invoice exported as PDF!')">⬇ Export PDF</button>
+          </div>
+          <div>
+            <div class="tool-label" style="margin-bottom:.6rem">Live Preview</div>
+            <div class="invoice-preview">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)">
+                <div class="inv-title-big">INVOICE</div>
+                <div style="text-align:right">
+                  <div style="font-size:.7rem;color:var(--text3)">Invoice #</div>
+                  <div style="font-weight:700;font-size:.875rem" id="inv-prev-num">INV-001</div>
+                  <div style="font-size:.7rem;color:var(--text3);margin-top:.3rem">Date</div>
+                  <div style="font-weight:600;font-size:.8rem" id="inv-prev-date">—</div>
+                </div>
+              </div>
+              <div style="margin-bottom:1rem">
+                <div style="font-size:.65rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.08em">Bill To</div>
+                <div style="font-weight:700;font-size:.95rem;margin-top:.2rem" id="inv-prev-client">Client Name</div>
+              </div>
+              <table class="inv-table">
+                <thead><tr><th>Description</th><th style="text-align:right">Amount</th></tr></thead>
+                <tbody><tr><td id="inv-prev-service">Service</td><td style="text-align:right;font-weight:600;color:var(--text)" id="inv-prev-amount">$0.00</td></tr></tbody>
+              </table>
+              <div class="inv-total" id="inv-prev-total">Total: $0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-chip">✦ Loved by creators</div>
+    <h2 class="section-title reveal">Real people.<br><span class="grad-text">Real results.</span></h2>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"This saved me hours every single week. The study planner + habit tracker combo completely changed how I study for exams."</blockquote>
+        <div class="test-author"><div class="test-av ta1">ZR</div><div><div class="test-name">Zara Rahman</div><div class="test-role">Engineering Student, 22</div></div></div>
+      </div>
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I generated my entire brand — name, logo, tagline — in one afternoon. The AI results are actually good. Launched within a week."</blockquote>
+        <div class="test-author"><div class="test-av ta2">AM</div><div><div class="test-name">Aryan Mehta</div><div class="test-role">Startup Founder, Delhi</div></div></div>
+      </div>
+      <div class="test-card reveal">
+        <div class="stars">★★★★★</div>
+        <blockquote>"As a freelancer, the invoice generator alone is worth it. Clean, professional PDFs in seconds. My clients are always impressed."</blockquote>
+        <div class="test-author"><div class="test-av ta3">PN</div><div><div class="test-name">Priya Nair</div><div class="test-role">Freelance Designer, Bangalore</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-inner">
+    <div style="display:flex;flex-direction:column;align-items:center;text-align:center">
+      <div class="section-chip">✦ Simple pricing</div>
+      <h2 class="section-title reveal">Start free.<br><span class="pink-text">Scale up.</span></h2>
+      <p class="section-sub reveal" style="margin:0 auto 0">No hidden fees. Cancel anytime.</p>
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div class="price-tier">Free</div>
+          <div class="price-val"><sup>$</sup>0<sub>/mo</sub></div>
+          <div class="price-desc">Forever free plan — no card needed</div>
+          <ul class="price-ul">
+            <li>5 AI generations per day</li>
+            <li>Study planner & calendar</li>
+            <li>Habit tracker (up to 5 habits)</li>
+            <li>Basic invoice generator</li>
+            <li>Community support</li>
+          </ul>
+          <button class="price-btn-free" onclick="launchApp()">Get Started Free</button>
+        </div>
+        <div class="price-card hot reveal">
+          <div class="hot-badge">Most Popular</div>
+          <div class="price-tier" style="margin-top:.75rem">Pro</div>
+          <div class="price-val"><sup>$</sup>9<sub>/mo</sub></div>
+          <div class="price-desc">Everything you need, unlimited</div>
+          <ul class="price-ul">
+            <li>Unlimited AI generations</li>
+            <li>All 14 tools unlocked</li>
+            <li>Premium logo & resume templates</li>
+            <li>Advanced analytics dashboard</li>
+            <li>PDF export for all docs</li>
+            <li>Priority support</li>
+          </ul>
+          <button class="price-btn-pro" onclick="launchApp()">Upgrade to Pro →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-title"><span class="brand-dot" style="width:28px;height:28px;font-size:.8rem">✦</span><span><span class="grad">Creator</span>Hub AI</span></div>
+      <p>The all-in-one AI platform for modern creators, students, freelancers and founders.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Product</h4>
+      <a href="#">Features</a>
+      <a href="#">Pricing</a>
+      <a href="#">Changelog</a>
+      <a href="#">Roadmap</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="#">About</a>
+      <a href="#">Blog</a>
+      <a href="#">Careers</a>
+      <a href="#">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Service</a>
+      <a href="#">Cookie Policy</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 CreatorHub AI. All rights reserved.</p>
+    <p>Made with ♥ for creators worldwide</p>
+  </div>
+</footer>
+
+</div><!-- /wrapper -->
+
+<!-- MODAL -->
+<div id="modal">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-logo"><span>✦</span><span><span class="grad">Creator</span>Hub AI</span></div>
+    <div class="modal-sub" id="modal-sub">Welcome back — sign in to continue</div>
+    <div class="modal-tabs">
+      <div class="mtab active" id="mtab-login" onclick="switchModal('login')">Login</div>
+      <div class="mtab" id="mtab-signup" onclick="switchModal('signup')">Sign Up</div>
+    </div>
+    <input class="modal-input" type="email" placeholder="Email address">
+    <input class="modal-input" type="password" placeholder="Password">
+    <button class="modal-cta" onclick="launchApp()">Continue →</button>
+    <div class="divider">or</div>
+    <button class="google-btn" onclick="launchApp()">
+      <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      Continue with Google
+    </button>
+  </div>
+</div>
+
+<!-- APP DASHBOARD -->
+<div id="app">
+  <div class="app-layout">
+    <aside class="app-sidebar">
+      <div class="app-sidebar-head">
+        <span style="font-size:.9rem">✦</span>
+        <span><span class="grad">Creator</span>Hub</span>
+      </div>
+      <nav class="app-nav">
+        <div class="app-nav-sep">Main</div>
+        <div class="app-nav-item active" onclick="showPage('home',this)"><span class="nav-icon">🏠</span><span>Dashboard</span></div>
+        <div class="app-nav-item" onclick="showPage('business',this)"><span class="nav-icon">🧠</span><span>AI Business</span></div>
+        <div class="app-nav-item" onclick="showPage('logo',this)"><span class="nav-icon">🎨</span><span>Logo Creator</span></div>
+        <div class="app-nav-item" onclick="showPage('resume',this)"><span class="nav-icon">💼</span><span>Resume Builder</span></div>
+        <div class="app-nav-sep">Learning</div>
+        <div class="app-nav-item" onclick="showPage('study',this)"><span class="nav-icon">📚</span><span>Study Planner</span></div>
+        <div class="app-nav-item" onclick="showPage('habits',this)"><span class="nav-icon">✅</span><span>Habit Tracker</span></div>
+        <div class="app-nav-sep">Finance</div>
+        <div class="app-nav-item" onclick="showPage('invoice',this)"><span class="nav-icon">🧾</span><span>Invoice</span></div>
+        <div class="app-nav-item" onclick="showPage('analytics',this)"><span class="nav-icon">📊</span><span>Analytics</span></div>
+        <div class="app-nav-sep">More</div>
+        <div class="app-nav-item" onclick="showPage('settings',this)"><span class="nav-icon">⚙️</span><span>Settings</span></div>
+        <div class="app-nav-item" onclick="showPage('upgrade',this)"><span class="nav-icon">👑</span><span>Go Pro</span></div>
+        <div class="app-nav-item" onclick="exitApp()" style="margin-top:1rem"><span class="nav-icon">←</span><span>Exit Demo</span></div>
+      </nav>
+      <div class="app-sidebar-foot">
+        <div class="app-user-av">Z</div>
+        <div><div class="app-user-name">Zee</div><div class="app-user-plan">Free plan</div></div>
+      </div>
+    </aside>
+
+    <main class="app-main">
+
+      <!-- HOME -->
+      <div class="apage active" id="apage-home">
+        <div class="apage-title">
+          <span>Welcome back, Zee 👋</span>
+          <button class="btn-primary" style="font-size:.8rem;padding:.45rem 1rem" onclick="showPage('upgrade',null)">👑 Upgrade to Pro</button>
+        </div>
+        <div class="home-stats">
+          <div class="home-stat hs1"><div class="hs-label">Tasks Today</div><div class="hs-val">8</div><div class="hs-sub">↑ 3 completed</div></div>
+          <div class="home-stat hs2"><div class="hs-label">Study Streak</div><div class="hs-val">12🔥</div><div class="hs-sub">days running</div></div>
+          <div class="home-stat hs3"><div class="hs-label">Ideas Made</div><div class="hs-val">56</div><div class="hs-sub">↑ 4 today</div></div>
+          <div class="home-stat hs4"><div class="hs-label">Progress</div><div class="hs-val">85%</div><div class="hs-sub">↑ 5% this week</div></div>
+        </div>
+        <div class="home-bottom">
+          <div class="acard">
+            <div class="acard-title">🔥 Study Streak — 12 Days</div>
+            <div class="streak-dots" id="app-streak"></div>
+            <p style="font-size:.75rem;color:var(--text3);margin-top:.7rem">Keep it going! You're on a 12-day streak.</p>
+          </div>
+          <div class="acard">
+            <div class="acard-title">📊 This Week</div>
+            <div style="display:flex;align-items:flex-end;gap:5px;height:80px" id="app-weekly"></div>
+          </div>
+        </div>
+        <div class="acard" style="margin-top:.85rem">
+          <div class="acard-title">⚡ Recent Activity</div>
+          <div id="app-activity"></div>
+        </div>
+      </div>
+
+      <!-- BUSINESS -->
+      <div class="apage" id="apage-business">
+        <div class="apage-title">AI Business Name Generator</div>
+        <div class="acard">
+          <div class="tool-field"><div class="tool-label">Describe your business idea</div><input class="tool-input" id="app-biz-input" placeholder="e.g. Eco-friendly coffee shop, AI tutoring app..."></div>
+          <button class="tool-btn" id="app-biz-btn" onclick="appGenNames()" style="margin-top:.75rem">✦ Generate Names</button>
+          <div id="app-biz-results" style="margin-top:1.25rem;display:none">
+            <div class="results-title">Generated Names — click to use as logo</div>
+            <div class="name-chips" id="app-biz-chips"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGO -->
+      <div class="apage" id="apage-logo">
+        <div class="apage-title">Logo Creator</div>
+        <div class="acard">
+          <div class="tool-row">
+            <div class="tool-field"><div class="tool-label">Business Name</div><input class="tool-input" id="app-logo-name" placeholder="e.g. Beanify"></div>
+            <div class="tool-field"><div class="tool-label">Style</div><select class="tool-input" id="app-logo-style"><option>Modern</option><option>Luxury</option><option>Minimal</option><option>Playful</option><option>Bold</option></select></div>
+          </div>
+          <button class="tool-btn" onclick="appGenLogos()" style="margin-top:.75rem">🎨 Generate Logos</button>
+          <div id="app-logo-results" style="display:none;margin-top:1.25rem">
+            <div class="results-title">Logo Concepts</div>
+            <div class="logo-grid" id="app-logo-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RESUME -->
+      <div class="apage" id="apage-resume">
+        <div class="apage-title">Resume Builder</div>
+        <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:1.25rem">
+          <div class="acard">
+            <div class="tool-field"><div class="tool-label">Full Name</div><input class="tool-input" id="app-res-name" placeholder="Your Name" oninput="appUpdateResume()"></div>
+            <div class="tool-field"><div class="tool-label">Job Title</div><input class="tool-input" id="app-res-title" placeholder="Frontend Developer" oninput="appUpdateResume()"></div>
+            <div class="tool-field"><div class="tool-label">Email</div><input class="tool-input" id="app-res-email" placeholder="you@email.com" oninput="appUpdateResume()"></div>
+            <div class="tool-field"><div class="tool-label">Skills (comma separated)</div><input class="tool-input" id="app-res-skills" placeholder="React, Figma, Node.js..." oninput="appUpdateResume()"></div>
+            <div class="tool-field"><div class="tool-label">Summary</div><textarea class="tool-input" id="app-res-summary" rows="3" placeholder="Write a brief professional summary..." oninput="appUpdateResume()"></textarea></div>
+          </div>
+          <div>
+            <div class="tool-label" style="margin-bottom:.6rem">Live Preview</div>
+            <div class="resume-preview" style="background:var(--bg4)">
+              <div class="resume-name" id="app-rv-name">Your Name</div>
+              <div class="resume-title" id="app-rv-title">Job Title</div>
+              <div style="font-size:.75rem;color:var(--text3);margin-bottom:.5rem" id="app-rv-email">email@example.com</div>
+              <div class="resume-section"><div class="resume-sec-title">Summary</div><div style="font-size:.78rem;color:var(--text2);line-height:1.6" id="app-rv-summary">Your summary appears here.</div></div>
+              <div class="resume-section"><div class="resume-sec-title">Skills</div><div id="app-rv-skills"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STUDY -->
+      <div class="apage" id="apage-study">
+        <div class="apage-title">Study Planner</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+          <div class="acard">
+            <div class="acard-title">📅 Next Exam</div>
+            <div style="font-family:var(--font-h);font-size:2.5rem;font-weight:800;color:var(--pink)">14</div>
+            <div style="font-size:.8rem;color:var(--text3)">days — Mathematics Finals</div>
+            <div style="margin-top:.75rem;height:5px;background:var(--surface3);border-radius:3px"><div style="width:40%;height:100%;background:var(--pink);border-radius:3px"></div></div>
+          </div>
+          <div class="acard">
+            <div class="acard-title">⏱ Pomodoro Timer</div>
+            <div style="font-family:var(--font-h);font-size:2.5rem;font-weight:800;text-align:center;letter-spacing:.05em" id="study-timer">25:00</div>
+            <div style="display:flex;gap:.6rem;justify-content:center;margin-top:.75rem">
+              <button class="tool-btn" style="padding:.5rem 1.2rem;font-size:.8rem" onclick="toggleStudyTimer()"><span id="study-timer-lbl">▶ Start</span></button>
+              <button onclick="resetStudyTimer()" style="padding:.5rem .9rem;border-radius:8px;background:var(--surface2);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:.8rem">↺ Reset</button>
+            </div>
+          </div>
+        </div>
+        <div class="acard">
+          <div class="acard-title">📆 Weekly Calendar</div>
+          <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:.4rem" id="study-cal"></div>
+        </div>
+      </div>
+
+      <!-- HABITS -->
+      <div class="apage" id="apage-habits">
+        <div class="apage-title">
+          <span>Habit Tracker</span>
+          <button class="tool-btn" style="padding:.5rem 1rem;font-size:.8rem" onclick="addAppHabit()">+ Add Habit</button>
+        </div>
+        <div class="acard">
+          <div class="habit-items" id="app-habit-list"></div>
+          <div style="margin-top:1.5rem;display:flex;align-items:center;gap:2rem;flex-wrap:wrap">
+            <div>
+              <div style="font-family:var(--font-h);font-size:2.5rem;font-weight:800" id="app-habit-pct">75%</div>
+              <div style="font-size:.78rem;color:var(--text3)">Completed today</div>
+            </div>
+            <div style="flex:1;height:8px;background:var(--surface3);border-radius:4px"><div id="app-habit-bar" style="height:100%;background:linear-gradient(90deg,var(--green),var(--neon));border-radius:4px;transition:width .4s;width:75%"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVOICE -->
+      <div class="apage" id="apage-invoice">
+        <div class="apage-title">Invoice Generator</div>
+        <div style="display:grid;grid-template-columns:1fr 1.1fr;gap:1.25rem">
+          <div class="acard">
+            <div class="tool-row">
+              <div class="tool-field"><div class="tool-label">Client Name</div><input class="tool-input" id="app-inv-client" placeholder="Client Name" oninput="appUpdateInvoice()"></div>
+              <div class="tool-field"><div class="tool-label">Invoice #</div><input class="tool-input" id="app-inv-num" value="INV-001" oninput="appUpdateInvoice()"></div>
+            </div>
+            <div class="tool-row">
+              <div class="tool-field"><div class="tool-label">Service</div><input class="tool-input" id="app-inv-service" placeholder="Web Design" oninput="appUpdateInvoice()"></div>
+              <div class="tool-field"><div class="tool-label">Amount ($)</div><input class="tool-input" id="app-inv-amount" type="number" placeholder="500" oninput="appUpdateInvoice()"></div>
+            </div>
+            <div class="tool-field"><div class="tool-label">Date</div><input class="tool-input" id="app-inv-date" type="date" oninput="appUpdateInvoice()"></div>
+            <button class="tool-btn" style="width:100%;justify-content:center;margin-top:1rem" onclick="alert('Invoice exported as PDF!')">⬇ Export PDF</button>
+          </div>
+          <div>
+            <div class="tool-label" style="margin-bottom:.6rem">Live Preview</div>
+            <div class="invoice-preview">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.75rem;padding-bottom:.75rem;border-bottom:1px solid var(--border)">
+                <div class="inv-title-big">INVOICE</div>
+                <div style="text-align:right"><div style="font-size:.68rem;color:var(--text3)">Invoice #</div><div style="font-weight:700;font-size:.875rem" id="app-inv-p-num">INV-001</div><div style="font-size:.68rem;color:var(--text3);margin-top:.25rem">Date</div><div style="font-weight:600;font-size:.8rem" id="app-inv-p-date">—</div></div>
+              </div>
+              <div style="margin-bottom:.75rem"><div style="font-size:.63rem;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.08em">Bill To</div><div style="font-weight:700;font-size:.9rem;margin-top:.15rem" id="app-inv-p-client">Client Name</div></div>
+              <table class="inv-table">
+                <thead><tr><th>Description</th><th style="text-align:right">Amount</th></tr></thead>
+                <tbody><tr><td id="app-inv-p-service">Service</td><td style="text-align:right;font-weight:600;color:var(--text)" id="app-inv-p-amount">$0.00</td></tr></tbody>
+              </table>
+              <div class="inv-total" id="app-inv-p-total">Total: $0.00</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ANALYTICS -->
+      <div class="apage" id="apage-analytics">
+        <div class="apage-title">Analytics</div>
+        <div class="charts-grid">
+          <div class="chart-card"><div class="chart-label">📚 Study Hours</div><div class="bar-chart" id="ac-study"></div><div style="height:20px"></div></div>
+          <div class="chart-card"><div class="chart-label">🧠 Ideas Generated</div><div class="bar-chart" id="ac-ideas"></div><div style="height:20px"></div></div>
+          <div class="chart-card"><div class="chart-label">✅ Tasks Completed</div><div class="bar-chart" id="ac-tasks"></div><div style="height:20px"></div></div>
+          <div class="chart-card"><div class="chart-label">🔥 Habit Streak %</div><div class="bar-chart" id="ac-habits"></div><div style="height:20px"></div></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS -->
+      <div class="apage" id="apage-settings">
+        <div class="apage-title">Settings</div>
+        <div class="acard">
+          <div class="acard-title">👤 Profile</div>
+          <div class="setting-item"><div><div class="setting-label">Display Name</div><div class="setting-note">Zee Rahman</div></div><button class="btn-ghost" style="font-size:.78rem;padding:.4rem .85rem">Edit</button></div>
+          <div class="setting-item"><div><div class="setting-label">Email</div><div class="setting-note">zee@example.com</div></div><button class="btn-ghost" style="font-size:.78rem;padding:.4rem .85rem">Change</button></div>
+        </div>
+        <div class="acard">
+          <div class="acard-title">🎨 Appearance</div>
+          <div class="setting-item"><div><div class="setting-label">Dark Mode</div><div class="setting-note">System default</div></div><div class="toggle-wrap on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="setting-item"><div><div class="setting-label">Compact View</div><div class="setting-note">Reduce whitespace in dashboard</div></div><div class="toggle-wrap" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+        <div class="acard">
+          <div class="acard-title">🔔 Notifications</div>
+          <div class="setting-item"><div><div class="setting-label">Study Reminders</div><div class="setting-note">Daily at 9:00 AM</div></div><div class="toggle-wrap on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="setting-item"><div><div class="setting-label">Habit Nudges</div><div class="setting-note">Evening check-in prompts</div></div><div class="toggle-wrap on" onclick="this.classList.toggle('on')"></div></div>
+          <div class="setting-item"><div><div class="setting-label">Weekly Report</div><div class="setting-note">Summary every Monday</div></div><div class="toggle-wrap" onclick="this.classList.toggle('on')"></div></div>
+        </div>
+      </div>
+
+      <!-- UPGRADE -->
+      <div class="apage" id="apage-upgrade">
+        <div class="apage-title">Go Pro</div>
+        <div class="upgrade-hero">
+          <div style="font-size:3rem;margin-bottom:.75rem">👑</div>
+          <h2 style="font-family:var(--font-h);font-size:2rem;font-weight:800;margin-bottom:.75rem">Unlock <span class="grad-text">CreatorHub Pro</span></h2>
+          <p style="color:var(--text2);max-width:420px;margin:0 auto">Supercharge your productivity with unlimited AI, premium templates, and advanced analytics.</p>
+          <div class="upgrade-feats">
+            <div class="uf"><div class="uf-icon">∞</div>Unlimited AI Generations</div>
+            <div class="uf"><div class="uf-icon">🎨</div>Premium Logo Templates</div>
+            <div class="uf"><div class="uf-icon">📊</div>Advanced Analytics</div>
+            <div class="uf"><div class="uf-icon">⬇</div>PDF Exports for All Tools</div>
+            <div class="uf"><div class="uf-icon">💼</div>Premium Resume Styles</div>
+            <div class="uf"><div class="uf-icon">⚡</div>Priority AI Processing</div>
+          </div>
+          <button class="btn-big primary" style="margin-top:2rem;font-size:.95rem" onclick="alert('Redirecting to payment — $9/mo, cancel anytime.')">👑 Upgrade Now — $9/mo</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script>
+// ─── STARS ───
+(function(){
+  const c=document.getElementById('starCanvas');
+  const x=c.getContext('2d');
+  function resize(){c.width=innerWidth;c.height=innerHeight}
+  resize();addEventListener('resize',resize);
+  const stars=Array.from({length:120},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.2+.3,o:Math.random(),s:Math.random()*.003+.001}));
+  function draw(){
+    x.clearRect(0,0,c.width,c.height);
+    stars.forEach(s=>{s.o+=s.s;if(s.o>1||s.o<0)s.s*=-1;x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fillStyle=`rgba(180,160,255,${s.o.toFixed(2)})`;x.fill()});
+    requestAnimationFrame(draw);
+  }
+  draw();
+})();
+
+// ─── SCROLL REVEAL ───
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('revealed')}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+// ─── HELPERS ───
+function smoothScroll(sel){document.querySelector(sel)?.scrollIntoView({behavior:'smooth'})}
+function $(id){return document.getElementById(id)}
+
+// ─── MODAL ───
+function openModal(tab){$('modal').classList.add('open');switchModal(tab||'login')}
+function closeModal(){$('modal').classList.remove('open')}
+$('modal').addEventListener('click',e=>{if(e.target===$('modal'))closeModal()})
+function switchModal(tab){
+  $('mtab-login').classList.toggle('active',tab==='login');
+  $('mtab-signup').classList.toggle('active',tab==='signup');
+  $('modal-sub').textContent=tab==='login'?'Welcome back — sign in to continue':'Create your free account today';
+}
+addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+
+// ─── APP ───
+let appInited=false;
+function launchApp(page){
+  closeModal();
+  $('app').style.display='block';
+  document.body.style.overflow='hidden';
+  if(!appInited){initApp();appInited=true}
+  if(page){
+    const el=document.querySelector(`.app-nav-item[onclick*="'${page}'"]`);
+    showPage(page,el);
+  }
+}
+function exitApp(){$('app').style.display='none';document.body.style.overflow=''}
+
+function showPage(id,el){
+  document.querySelectorAll('.apage').forEach(p=>p.classList.remove('active'));
+  const pg=$('apage-'+id);if(pg)pg.classList.add('active');
+  document.querySelectorAll('.app-nav-item').forEach(n=>n.classList.remove('active'));
+  if(el)el.classList.add('active');
+  if(id==='analytics')buildCharts();
+  if(id==='habits'){renderAppHabits()}
+  if(id==='study'){buildStudyCal()}
+}
+
+function initApp(){
+  // streak
+  const sb=$('app-streak');if(sb){for(let i=0;i<21;i++){const d=document.createElement('div');d.className='sdot'+(i<12?' on':'');sb.appendChild(d)}}
+  // weekly bars
+  const wb=$('app-weekly');if(wb){const vals=[40,65,30,85,50,90,60];const days=['M','T','W','T','F','S','S'];const max=Math.max(...vals);vals.forEach((v,i)=>{const b=document.createElement('div');b.style.cssText=`flex:1;height:${v/max*100}%;background:var(--accent);border-radius:3px 3px 0 0;opacity:.8;min-width:16px;position:relative`;b.innerHTML=`<div style="position:absolute;bottom:-16px;left:50%;transform:translateX(-50%);font-size:.6rem;color:var(--text3)">${days[i]}</div>`;wb.appendChild(b)})}
+  // activity
+  const acts=[{e:'✦',t:'Generated 5 business names for "EcoBrews"',time:'2m ago',c:'var(--accent2)'},{e:'📚',t:'Completed Math study session — 45 min',time:'1h ago',c:'var(--neon)'},{e:'✅',t:'4 of 5 habits completed today',time:'3h ago',c:'var(--green)'},{e:'🧾',t:'Invoice INV-042 created for $1,200',time:'Yesterday',c:'var(--amber)'}];
+  const ar=$('app-activity');if(ar)acts.forEach(a=>{ar.innerHTML+=`<div style="display:flex;align-items:center;gap:.7rem;padding:.6rem 0;border-bottom:1px solid var(--border)"><div style="width:32px;height:32px;border-radius:7px;background:rgba(255,255,255,.04);display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:.9rem">${a.e}</div><div style="flex:1;font-size:.83rem">${a.t}</div><div style="font-size:.7rem;color:var(--text3);flex-shrink:0">${a.time}</div></div>`});
+  // preview streak & bars
+  const ps=$('previewStreak');if(ps){for(let i=0;i<18;i++){const d=document.createElement('div');d.className='sd'+(i<12?' on':'');ps.appendChild(d)}}
+  const pb=$('previewBars');if(pb){const vals=[40,70,35,85,55,95,65];vals.forEach(v=>{const b=document.createElement('div');b.className='bm';b.style.cssText=`height:${v}%;background:var(--accent);opacity:.8`;pb.appendChild(b)})}
+  renderAppHabits();
+  $('app-inv-date').value=new Date().toISOString().split('T')[0];
+  $('inv-date').value=new Date().toISOString().split('T')[0];
+}
+
+// ─── BUSINESS NAMES ───
+const nameSets={coffee:['Beanify','RoastHub','UrbanBrew','CaffèNoir','SteamCo','BrewWave','MochaMind'],fitness:['FlexCore','PulseUp','ZenFit','IronFlow','ActivaHub','VitalForce','BurnLab'],tech:['NexaLab','ByteForge','PixelCore','CloudSpark','NodeHub','DataNest','TechVault'],eco:['GreenRoot','EarthLab','PureFlow','TerraCo','BioSpark','VerdantHub','EcoCore'],default:['Sparkify','NovaBrand','ZenCore','PrimeLab','SwiftHub','EliteFlow','CrestWave']};
+function pickPool(v){v=v.toLowerCase();if(v.includes('coffee')||v.includes('brew')||v.includes('cafe'))return nameSets.coffee;if(v.includes('fit')||v.includes('gym')||v.includes('health'))return nameSets.fitness;if(v.includes('tech')||v.includes('app')||v.includes('software')||v.includes('ai'))return nameSets.tech;if(v.includes('eco')||v.includes('green')||v.includes('sustain'))return nameSets.eco;return nameSets.default}
+function genNamesInto(inputId,btnId,chipsId,resultsId){
+  const v=$(''+inputId).value;const btn=$(btnId);btn.disabled=true;btn.innerHTML='⏳ Generating...';
+  setTimeout(()=>{
+    btn.disabled=false;btn.innerHTML='✦ Generate Names';
+    const pool=pickPool(v).sort(()=>Math.random()-.5).slice(0,6);
+    const chips=$(chipsId);chips.innerHTML='';
+    pool.forEach(n=>{const c=document.createElement('div');c.className='chip';c.textContent=n;c.onclick=()=>{$('app-logo-name').value=n;if($('apage-logo'))showPage('logo',document.querySelector(".app-nav-item[onclick*=\"'logo'\"]"))};chips.appendChild(c)});
+    $(resultsId).style.display='block';
+  },1400);
+}
+function genNames(){genNamesInto('biz-input','biz-btn','biz-chips','biz-results')}
+function appGenNames(){genNamesInto('app-biz-input','app-biz-btn','app-biz-chips','app-biz-results')}
+
+// ─── LOGOS ───
+const lColors=[['#6c47ff','#00e5ff'],['#ff4daf','#ffb800'],['#00e096','#00e5ff'],['#ffb800','#ff6b35'],['#ff4d6d','#ff4daf'],['#8b6dff','#00e096']];
+function genLogosInto(nameId,gridId,resultsId){
+  const name=$(nameId).value||'LOGO';const init=name.slice(0,2).toUpperCase();
+  const grid=$(gridId);grid.innerHTML='';
+  lColors.forEach(([c1,c2],i)=>{
+    const shapes=[`<circle cx="70" cy="70" r="52" fill="none" stroke="${c1}" stroke-width="3"/><text x="70" y="76" text-anchor="middle" dominant-baseline="central" fill="${c1}" font-size="24" font-weight="800" font-family="Syne,sans-serif">${init}</text>`,
+    `<rect x="25" y="25" width="90" height="90" rx="20" fill="${c1}" opacity=".15"/><rect x="25" y="25" width="90" height="90" rx="20" fill="none" stroke="${c1}" stroke-width="2"/><text x="70" y="76" text-anchor="middle" dominant-baseline="central" fill="${c1}" font-size="28" font-weight="800" font-family="Syne,sans-serif">${init}</text>`,
+    `<polygon points="70,18 122,98 18,98" fill="none" stroke="${c1}" stroke-width="2.5"/><text x="70" y="82" text-anchor="middle" fill="${c1}" font-size="20" font-weight="800" font-family="Syne,sans-serif">${init}</text>`];
+    const card=document.createElement('div');card.className='logo-preview-card';
+    card.innerHTML=`<svg width="140" height="140" viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">${shapes[i%3]}</svg><small>${name}</small>`;
+    grid.appendChild(card);
+  });
+  $(resultsId).style.display='block';
+}
+function genLogos(){genLogosInto('logo-name','logo-grid','logo-results')}
+function appGenLogos(){genLogosInto('app-logo-name','app-logo-grid','app-logo-results')}
+
+// ─── RESUME ───
+function applyResume(n,t,e,sk,su,rv_n,rv_t,rv_e,rv_su,rv_sk){
+  $(rv_n).textContent=$(n).value||'Your Name';
+  $(rv_t).textContent=$(t).value||'Job Title';
+  if(rv_e)$(rv_e).textContent=$(e)?$(e).value||'email@example.com':'';
+  $(rv_su).textContent=$(su).value||'Your summary appears here.';
+  const w=$(rv_sk);w.innerHTML='';
+  ($(sk).value||'').split(',').map(s=>s.trim()).filter(Boolean).forEach(s=>{const c=document.createElement('span');c.className='skill-tag';c.textContent=s;w.appendChild(c)});
+}
+function updateResume(){applyResume('res-name','res-title',null,'res-skills','res-summary','rv-name','rv-title',null,'rv-summary','rv-skills')}
+function appUpdateResume(){applyResume('app-res-name','app-res-title','app-res-email','app-res-skills','app-res-summary','app-rv-name','app-rv-title','app-rv-email','app-rv-summary','app-rv-skills')}
+
+// ─── HABITS ───
+const habits=[{name:'Drink Water',e:'💧',done:true,streak:7},{name:'Exercise',e:'🏃',done:true,streak:12},{name:'Read Book',e:'📖',done:false,streak:3},{name:'Coding',e:'💻',done:true,streak:20}];
+function renderHabitsInto(listId,pctId,barId){
+  const list=$(listId);if(!list)return;list.innerHTML='';
+  habits.forEach((h,i)=>{list.innerHTML+=`<div class="habit-row"><div class="habit-left"><div class="h-icon">${h.e}</div><div><div class="h-name">${h.name}</div><div class="h-streak">🔥 ${h.streak} day streak</div></div></div><div class="h-check${h.done?' done':''}" onclick="toggleHabit(${i},'${listId}','${pctId}','${barId}')">${h.done?'✓':''}</div></div>`});
+  const pct=Math.round(habits.filter(h=>h.done).length/habits.length*100);
+  if($(pctId))$(pctId).textContent=pct+'%'+(pctId.includes('app')?'':' Today');
+  if(barId&&$(barId))$(barId).style.width=pct+'%';
+}
+function toggleHabit(i,lId,pId,bId){habits[i].done=!habits[i].done;renderHabitsInto(lId,pId,bId)}
+function addHabit(){const n=prompt('New habit name?');if(n){habits.push({name:n,e:'⭐',done:false,streak:0});renderHabitsInto('habit-list','habit-pct',null)}}
+function addAppHabit(){const n=prompt('New habit name?');if(n){habits.push({name:n,e:'⭐',done:false,streak:0});renderAppHabits()}}
+function renderAppHabits(){renderHabitsInto('app-habit-list','app-habit-pct','app-habit-bar')}
+// Demo tool habits list
+function initHabitTool(){renderHabitsInto('habit-list','habit-pct',null)}
+
+// ─── INVOICE ───
+function applyInvoice(cl,nu,se,am,da,pCl,pNu,pSe,pAm,pTot,pDa){
+  $(pCl).textContent=$(cl).value||'Client Name';$(pNu).textContent=$(nu).value||'INV-001';$(pSe).textContent=$(se).value||'Service';$(pDa).textContent=$(da).value||'—';
+  const v=parseFloat($(am).value)||0;$(pAm).textContent='$'+v.toFixed(2);$(pTot).textContent='Total: $'+v.toFixed(2);
+}
+function updateInvoice(){applyInvoice('inv-client','inv-num','inv-service','inv-amount','inv-date','inv-prev-client','inv-prev-num','inv-prev-service','inv-prev-amount','inv-prev-total','inv-prev-date')}
+function appUpdateInvoice(){applyInvoice('app-inv-client','app-inv-num','app-inv-service','app-inv-amount','app-inv-date','app-inv-p-client','app-inv-p-num','app-inv-p-service','app-inv-p-amount','app-inv-p-total','app-inv-p-date')}
+
+// ─── STUDY TIMER ───
+let studyT=25*60,studyR=false,studyI;
+function toggleStudyTimer(){studyR=!studyR;$('study-timer-lbl').textContent=studyR?'⏸ Pause':'▶ Resume';if(studyR)studyI=setInterval(()=>{if(--studyT<0){clearInterval(studyI);studyR=false;studyT=25*60;$('study-timer-lbl').textContent='▶ Start'}updateStudyDisplay()},1000);else clearInterval(studyI)}
+function resetStudyTimer(){clearInterval(studyI);studyR=false;studyT=25*60;updateStudyDisplay();$('study-timer-lbl').textContent='▶ Start'}
+function updateStudyDisplay(){const m=Math.floor(studyT/60),s=studyT%60;$('study-timer').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')}
+
+// ─── STUDY CAL ───
+const subjs=[['Math','var(--accent)'],['English','var(--neon)'],['Physics','var(--pink)'],['',''],['Math','var(--accent)'],['',''],['English','var(--neon)']];
+const dayLabels=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+function buildStudyCal(){
+  const g=$('study-cal');if(!g||g.children.length)return;
+  dayLabels.forEach(d=>{const h=document.createElement('div');h.style.cssText='font-size:.65rem;font-weight:700;text-align:center;color:var(--text3);text-transform:uppercase;padding:.3rem 0;letter-spacing:.05em';h.textContent=d;g.appendChild(h)});
+  for(let w=0;w<2;w++)dayLabels.forEach((_,i)=>{
+    const d=document.createElement('div');const isToday=(w===0&&i===4);
+    d.style.cssText=`background:var(--surface);border:1px solid ${isToday?'var(--accent)':'var(--border)'};border-radius:8px;padding:.4rem;min-height:52px`;
+    d.innerHTML=`<div style="font-size:.72rem;font-weight:600;margin-bottom:.2rem">${10+w*7+i}</div>${subjs[i][0]?`<div style="font-size:.6rem;padding:.1rem .35rem;border-radius:3px;background:rgba(255,255,255,.06);color:${subjs[i][1]};display:inline-block">${subjs[i][0]}</div>`:''}`;
+    g.appendChild(d);
+  });
+}
+
+// ─── ANALYTICS CHARTS ───
+const chartDefs={study:{vals:[50,65,30,80,45,90,55],color:'var(--accent)'},ideas:{vals:[3,7,2,9,5,12,8],color:'var(--neon)'},tasks:{vals:[5,8,3,10,6,9,7],color:'var(--pink)'},habits:{vals:[80,100,60,100,80,100,100],color:'var(--green)'}};
+const daysShort=['M','T','W','T','F','S','S'];
+function buildChart(id,vals,color){
+  const el=$(id);if(!el||el.children.length)return;
+  const max=Math.max(...vals);
+  vals.forEach((v,i)=>{const b=document.createElement('div');b.className='bar';b.style.cssText=`height:${v/max*100}%;background:${color};opacity:.85`;b.innerHTML=`<div class="bar-num" style="color:${color}">${v}</div><div class="bar-lbl">${daysShort[i]}</div>`;el.appendChild(b)});
+}
+function buildCharts(){buildChart('ac-study',chartDefs.study.vals,chartDefs.study.color);buildChart('ac-ideas',chartDefs.ideas.vals,chartDefs.ideas.color);buildChart('ac-tasks',chartDefs.tasks.vals,chartDefs.tasks.color);buildChart('ac-habits',chartDefs.habits.vals,chartDefs.habits.color)}
+
+// ─── TOOL TABS (landing) ───
+function switchTool(id,el){document.querySelectorAll('.tool-tab').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');document.querySelectorAll('.tool-panel').forEach(p=>p.classList.remove('active'));const tp=$('tp-'+id);if(tp)tp.classList.add('active');if(id==='habits')initHabitTool()}
+
+// ─── INIT ───
+initHabitTool();
+$('inv-date').value=new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>
